@@ -43,6 +43,7 @@
   <div class="run-controls">
     <button class="btn btn-primary" id="startPauseBtn">Start</button>
     <button class="btn btn-ghost" id="resetBtn">Reset</button>
+    <button class="btn btn-ghost" id="skipBtn">Skip</button>
   </div>
 
   <div class="cycle-dots" id="cycleDots" aria-label="Sessions until long break"></div>
@@ -51,7 +52,8 @@
     <div class="record-head">
       <div>
         <h2>This month<span class="dot">.</span></h2>
-        <p class="record-count"><strong id="monthTotal">0</strong> focus sessions logged</p>
+        <p class="record-count"><strong id="monthTotal">0</strong> focus <span id="sessionWord">sessions</span> logged</p>
+        <p class="record-count" id="streak"></p>
       </div>
       <div class="month-nav">
         <button id="prevMonth" aria-label="Previous month">&larr;</button>
@@ -63,7 +65,9 @@
     <div class="weekday-row">
       <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
     </div>
-    <div class="patch" id="patchGrid" role="img" aria-label="Monthly focus session heatmap"></div>
+    <div class="patch" id="patchGrid" aria-label="Monthly focus session heatmap"></div>
+
+    <p class="record-count" id="dayDetail" aria-live="polite">Select a day to see its count.</p>
 
     <div class="legend">
       <span>fewer</span>
@@ -74,6 +78,7 @@
       <span class="swatch s4"></span>
       <span>more</span>
     </div>
+    <button class="settings-toggle" id="exportBtn">Export record as CSV</button>
   </section>
 
   <button class="settings-toggle" id="settingsToggle" aria-expanded="false">Adjust durations</button>
@@ -94,10 +99,14 @@
       Sessions before long break
       <input type="number" id="cycleInput" min="2" max="8" value="4">
     </label>
+    <label>
+      Desktop notification when time is up
+      <input type="checkbox" id="notifyInput">
+    </label>
     <button class="btn btn-ghost" id="saveSettings">Save</button>
   </section>
 
-  <p class="footnote">Runs entirely in this browser tab — your record is saved on this device only.</p>
+  <p class="footnote">Space starts or pauses, R resets. Your record is saved in this browser only.</p>
 
 </div>
 
