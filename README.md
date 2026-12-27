@@ -18,6 +18,9 @@ in your own browser.
   files)
 - **Monthly record**: a heatmap of daily focus sessions, styled after
   GitHub's contribution graph, with month navigation
+- Keeps accurate time in background tabs and resumes after a refresh
+- Skip button, Space / R keyboard shortcuts, daily count and streak
+- Optional desktop notifications and CSV export of your record
 - Everything persists locally — refresh or close the tab and your history
   stays put
 
@@ -63,8 +66,6 @@ tomato-timer/
 
 ## Ideas to extend it
 
-- Export the monthly record as CSV
-- Desktop notifications when a session ends (`Notification` API)
 - A yearly view, GitHub-style, instead of month-by-month
 - Sync the record across devices with a tiny backend or a service like
   Supabase
